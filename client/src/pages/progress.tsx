@@ -231,7 +231,7 @@ export default function ProgressPage() {
             <Activity className="h-7 w-7 text-white" />
           </div>
           <h1 data-testid="text-page-title" className="text-3xl md:text-4xl font-bold text-slate-800">
-            Body Progress
+            بەرەوپێشچوونی جەستە
           </h1>
         </div>
       </motion.header>
@@ -241,9 +241,9 @@ export default function ProgressPage() {
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-slate-500 mb-1">Current Weight</p>
+                <p className="text-sm text-slate-500 mb-1">کێشی ئێستا</p>
                 <p data-testid="text-current-weight" className="text-3xl font-bold text-slate-800">
-                  {latestMeasurement?.weight != null ? `${latestMeasurement.weight} kg` : "—"}
+                  {latestMeasurement?.weight != null ? `${latestMeasurement.weight} کگم` : "—"}
                 </p>
               </div>
               <div className="p-3 bg-purple-100 rounded-xl">
@@ -257,7 +257,7 @@ export default function ProgressPage() {
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-slate-500 mb-1">Weight Change</p>
+                <p className="text-sm text-slate-500 mb-1">گۆڕانی کێش</p>
                 <p 
                   data-testid="text-weight-change" 
                   className={`text-3xl font-bold ${
@@ -266,7 +266,7 @@ export default function ProgressPage() {
                     weightChange > 0 ? 'text-red-500' : 'text-slate-800'
                   }`}
                 >
-                  {weightChange != null ? `${weightChange > 0 ? '+' : ''}${weightChange.toFixed(1)} kg` : "—"}
+                  {weightChange != null ? `${weightChange > 0 ? '+' : ''}${weightChange.toFixed(1)} کگم` : "—"}
                 </p>
               </div>
               <div className={`p-3 rounded-xl ${
@@ -287,7 +287,7 @@ export default function ProgressPage() {
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-slate-500 mb-1">Body Fat Change</p>
+                <p className="text-sm text-slate-500 mb-1">گۆڕانی چەوری</p>
                 <p 
                   data-testid="text-bodyfat-change" 
                   className={`text-3xl font-bold ${
@@ -321,7 +321,7 @@ export default function ProgressPage() {
           <CardHeader>
             <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
               <TrendingUp className="h-5 w-5 text-[#8B5CF6]" />
-              Weight Trend
+              ڕەوتی کێش
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -338,7 +338,7 @@ export default function ProgressPage() {
           <CardHeader>
             <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
               <Plus className="h-5 w-5 text-[#8B5CF6]" />
-              Log Measurement
+              تۆمارکردنی پێوانە
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -346,7 +346,7 @@ export default function ProgressPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">
-                    Date *
+                    بەروار *
                   </label>
                   <Input
                     data-testid="input-date"
@@ -359,12 +359,12 @@ export default function ProgressPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">
-                    Weight (kg)
+                    کێش (کگم)
                   </label>
                   <Input
                     data-testid="input-weight"
                     type="number"
-                    placeholder="e.g., 75.5"
+                    placeholder="نموونە: 75.5"
                     value={formData.weight}
                     onChange={(e) => handleInputChange("weight", e.target.value)}
                     className="rounded-xl"
@@ -374,12 +374,12 @@ export default function ProgressPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">
-                    Body Fat (%)
+                    ڕێژەی چەوری (%)
                   </label>
                   <Input
                     data-testid="input-bodyfat"
                     type="number"
-                    placeholder="e.g., 18.5"
+                    placeholder="نموونە: 18.5"
                     value={formData.bodyFat}
                     onChange={(e) => handleInputChange("bodyFat", e.target.value)}
                     className="rounded-xl"
@@ -393,17 +393,17 @@ export default function ProgressPage() {
               <div className="border-t border-slate-100 pt-4">
                 <h3 className="text-sm font-semibold text-slate-700 mb-3 flex items-center gap-2">
                   <Ruler className="h-4 w-4 text-[#8B5CF6]" />
-                  Body Measurements (cm) - Optional
+                  پێوانەکانی جەستە (سم) - ئارەزوومەندانە
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-600 mb-1">
-                      Chest
+                      سنگ
                     </label>
                     <Input
                       data-testid="input-chest"
                       type="number"
-                      placeholder="cm"
+                      placeholder="سم"
                       value={formData.chest}
                       onChange={(e) => handleInputChange("chest", e.target.value)}
                       className="rounded-xl"
@@ -413,12 +413,12 @@ export default function ProgressPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-600 mb-1">
-                      Waist
+                      کەمەر
                     </label>
                     <Input
                       data-testid="input-waist"
                       type="number"
-                      placeholder="cm"
+                      placeholder="سم"
                       value={formData.waist}
                       onChange={(e) => handleInputChange("waist", e.target.value)}
                       className="rounded-xl"
@@ -428,12 +428,12 @@ export default function ProgressPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-600 mb-1">
-                      Hips
+                      حەوز
                     </label>
                     <Input
                       data-testid="input-hips"
                       type="number"
-                      placeholder="cm"
+                      placeholder="سم"
                       value={formData.hips}
                       onChange={(e) => handleInputChange("hips", e.target.value)}
                       className="rounded-xl"
@@ -443,12 +443,12 @@ export default function ProgressPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-600 mb-1">
-                      Arms
+                      قۆڵ
                     </label>
                     <Input
                       data-testid="input-arms"
                       type="number"
-                      placeholder="cm"
+                      placeholder="سم"
                       value={formData.arms}
                       onChange={(e) => handleInputChange("arms", e.target.value)}
                       className="rounded-xl"
@@ -458,12 +458,12 @@ export default function ProgressPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-600 mb-1">
-                      Thighs
+                      ڕان
                     </label>
                     <Input
                       data-testid="input-thighs"
                       type="number"
-                      placeholder="cm"
+                      placeholder="سم"
                       value={formData.thighs}
                       onChange={(e) => handleInputChange("thighs", e.target.value)}
                       className="rounded-xl"
@@ -476,11 +476,11 @@ export default function ProgressPage() {
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">
-                  Notes
+                  تێبینییەکان
                 </label>
                 <Textarea
                   data-testid="input-notes"
-                  placeholder="Any notes about this measurement..."
+                  placeholder="هەر تێبینییەک لەسەر ئەم پێوانەیە..."
                   value={formData.notes}
                   onChange={(e) => handleInputChange("notes", e.target.value)}
                   className="rounded-xl min-h-[80px]"
@@ -500,10 +500,10 @@ export default function ProgressPage() {
                       transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
                       className="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full"
                     />
-                    Saving...
+                    پاشەکەوت دەکرێت...
                   </span>
                 ) : (
-                  "Log Measurement"
+                  "تۆمارکردنی پێوانە"
                 )}
               </Button>
             </form>
@@ -519,7 +519,7 @@ export default function ProgressPage() {
           <CardHeader>
             <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
               <Calendar className="h-5 w-5 text-[#8B5CF6]" />
-              Measurement History
+              مێژووی پێوانەکان
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -532,8 +532,8 @@ export default function ProgressPage() {
             ) : sortedMeasurements.length === 0 ? (
               <div data-testid="empty-measurements" className="text-center py-12">
                 <Scale className="h-12 w-12 text-slate-300 mx-auto mb-4" />
-                <p className="text-slate-500 text-lg">No measurements logged yet</p>
-                <p className="text-slate-400 text-sm">Start tracking your progress above!</p>
+                <p className="text-slate-500 text-lg">هێشتا هیچ پێوانەیەک تۆمار نەکراوە</p>
+                <p className="text-slate-400 text-sm">بە تۆمارکردنی یەکەم پێوانەی خۆت لە سەرەوە دەست پێ بکە!</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -574,7 +574,7 @@ export default function ProgressPage() {
                                 {measurement.weight != null && (
                                   <span className="flex items-center gap-1">
                                     <Scale className="h-3.5 w-3.5" />
-                                    {measurement.weight} kg
+                                    {measurement.weight} کگم
                                     {weightDiff != null && (
                                       <span className={`ml-1 text-xs ${
                                         weightDiff < 0 ? 'text-green-600' : weightDiff > 0 ? 'text-red-500' : ''
@@ -587,7 +587,7 @@ export default function ProgressPage() {
                                 {measurement.bodyFat != null && (
                                   <span className="flex items-center gap-1">
                                     <Target className="h-3.5 w-3.5" />
-                                    {measurement.bodyFat}% BF
+                                    {measurement.bodyFat}%
                                   </span>
                                 )}
                               </div>
@@ -614,43 +614,43 @@ export default function ProgressPage() {
                               <div className="p-4 grid grid-cols-2 md:grid-cols-4 gap-4">
                                 {measurement.chest != null && (
                                   <div data-testid={`measurement-chest-${measurement.id}`}>
-                                    <p className="text-xs text-slate-500">Chest</p>
-                                    <p className="font-semibold text-slate-700">{measurement.chest} cm</p>
+                                    <p className="text-xs text-slate-500">سنگ</p>
+                                    <p className="font-semibold text-slate-700">{measurement.chest} سم</p>
                                   </div>
                                 )}
                                 {measurement.waist != null && (
                                   <div data-testid={`measurement-waist-${measurement.id}`}>
-                                    <p className="text-xs text-slate-500">Waist</p>
-                                    <p className="font-semibold text-slate-700">{measurement.waist} cm</p>
+                                    <p className="text-xs text-slate-500">کەمەر</p>
+                                    <p className="font-semibold text-slate-700">{measurement.waist} سم</p>
                                   </div>
                                 )}
                                 {measurement.hips != null && (
                                   <div data-testid={`measurement-hips-${measurement.id}`}>
-                                    <p className="text-xs text-slate-500">Hips</p>
-                                    <p className="font-semibold text-slate-700">{measurement.hips} cm</p>
+                                    <p className="text-xs text-slate-500">حەوز</p>
+                                    <p className="font-semibold text-slate-700">{measurement.hips} سم</p>
                                   </div>
                                 )}
                                 {measurement.arms != null && (
                                   <div data-testid={`measurement-arms-${measurement.id}`}>
-                                    <p className="text-xs text-slate-500">Arms</p>
-                                    <p className="font-semibold text-slate-700">{measurement.arms} cm</p>
+                                    <p className="text-xs text-slate-500">قۆڵ</p>
+                                    <p className="font-semibold text-slate-700">{measurement.arms} سم</p>
                                   </div>
                                 )}
                                 {measurement.thighs != null && (
                                   <div data-testid={`measurement-thighs-${measurement.id}`}>
-                                    <p className="text-xs text-slate-500">Thighs</p>
-                                    <p className="font-semibold text-slate-700">{measurement.thighs} cm</p>
+                                    <p className="text-xs text-slate-500">ڕان</p>
+                                    <p className="font-semibold text-slate-700">{measurement.thighs} سم</p>
                                   </div>
                                 )}
                                 {measurement.notes && (
                                   <div className="col-span-2 md:col-span-4" data-testid={`measurement-notes-${measurement.id}`}>
-                                    <p className="text-xs text-slate-500">Notes</p>
+                                    <p className="text-xs text-slate-500">تێبینییەکان</p>
                                     <p className="text-sm text-slate-600 italic">"{measurement.notes}"</p>
                                   </div>
                                 )}
                                 {!measurement.chest && !measurement.waist && !measurement.hips && !measurement.arms && !measurement.thighs && !measurement.notes && (
                                   <p className="text-sm text-slate-400 col-span-2 md:col-span-4 text-center py-2">
-                                    No additional measurements recorded
+                                    هیچ پێوانەیەکی زیادە تۆمار نەکراوە
                                   </p>
                                 )}
                               </div>
@@ -658,6 +658,14 @@ export default function ProgressPage() {
                           )}
                         </AnimatePresence>
                       </motion.div>
+                    );
+                  })}
+                </AnimatePresence>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </motion.div>
                     );
                   })}
                 </AnimatePresence>
