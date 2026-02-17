@@ -49,7 +49,7 @@ function WeightChart({ measurements }: { measurements: BodyMeasurement[] }) {
   if (weightData.length === 0) {
     return (
       <div data-testid="chart-empty" className="h-48 flex items-center justify-center text-slate-400">
-        <p>No weight data to display</p>
+        <p>هیچ زانیارییەکی کێش نییە بۆ نیشاندان</p>
       </div>
     );
   }
@@ -658,14 +658,6 @@ export default function ProgressPage() {
                           )}
                         </AnimatePresence>
                       </motion.div>
-                    );
-                  })}
-                </AnimatePresence>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </motion.div>
                     );
                   })}
                 </AnimatePresence>
