@@ -1,0 +1,162 @@
+Fix and improve the existing gym membership website with a focus on data persistence, usability, clean design, and smooth navigation.
+
+CRITICAL FIXES (VERY IMPORTANT)
+	1.	Persistent Data (NO RESET ON REFRESH)
+	•	All member data must be saved in a real database (not local state only).
+	•	Membership days, renewals, edits, and new members must persist after refresh.
+	•	Use proper backend logic (database + API).
+	•	Refreshing the page must NOT reset:
+	•	Days remaining
+	•	Membership status
+	•	Payments
+	•	Admin edits
+	2.	Fix “Add New Member”
+	•	The Add New Member button must fully work.
+	•	Admin can add:
+	•	Name
+	•	Username
+	•	Password
+	•	Phone number
+	•	Membership type
+	•	Starting days
+	•	New members appear instantly in:
+	•	Admin list
+	•	Search
+	•	Database
+	•	Login system
+
+⸻
+
+Branding
+	•	Gym name: BEJAMA GYM
+	•	Logo-based header (simple, strong, modern)
+	•	Professional fitness brand feel (not gaming, not cyberpunk)
+
+⸻
+
+Design Overhaul (Eye-Friendly)
+	•	Remove “gaming / too-dark” feeling
+	•	New palette:
+	•	Soft black / charcoal
+	•	Deep purple (primary)
+	•	White & light gray backgrounds
+	•	Subtle accent gradients
+	•	High contrast text (easy to read)
+	•	Bigger spacing, clean cards, rounded edges
+	•	Calm animations (nothing aggressive)
+	•	Design should feel:
+	•	Professional
+	•	Comfortable
+	•	Easy on the eyes
+	•	Premium gym, not gamer UI
+
+⸻
+
+Navigation & UX (VERY IMPORTANT)
+	•	Add a clear top navbar / sidebar
+	•	Sections clearly labeled:
+	•	Dashboard
+	•	Membership
+	•	Renew
+	•	Profile
+	•	Support
+	•	Breadcrumbs or page titles so users always know where they are
+	•	Large buttons, obvious icons
+	•	No hidden actions
+	•	Make everything discoverable in 2 seconds
+
+⸻
+
+Login System
+
+Single Login Page
+	•	Username + Password
+	•	Info section explaining:
+	•	How membership works
+	•	How to renew
+	•	Contact/support
+	•	Clear error messages
+
+Admin Login
+	•	Same login page
+	•	Credentials:
+	•	Username: admin
+	•	Password: 1234
+	•	Redirects to Admin Panel
+
+⸻
+
+Member Dashboard
+
+Show clearly:
+	•	Member name & ID
+	•	Membership type
+	•	Days remaining (big, visible, color-coded)
+	•	Status:
+	•	Active (green)
+	•	Expiring soon (yellow)
+	•	Expired (red)
+	•	Last payment
+	•	Renew subscription button
+	•	Gym announcements
+	•	Optional QR / Member Code
+
+⸻
+
+Payments
+	•	Renewal via FIB Bank (Iraq)
+	•	Multiple plans:
+	•	Monthly
+	•	3 months
+	•	6 months
+	•	Payment confirmation updates database instantly
+
+⸻
+
+Admin Panel
+
+Member Management
+	•	Search (name / phone / ID)
+	•	Filters:
+	•	Active
+	•	Expiring
+	•	Expired
+	•	Sort by days remaining
+
+Admin Actions
+	•	Add new member
+	•	Edit member info
+	•	Add / subtract days
+	•	Renew membership
+	•	Freeze membership
+	•	Delete member (with confirmation)
+
+Quick Admin Access
+	•	Each member page has a small admin icon
+	•	Clicking it asks for admin password (1234)
+	•	Allows:
+	•	Quick day edits
+	•	Renewals
+	•	Status changes
+
+⸻
+
+New Extra Features (ADD THESE)
+	•	Auto-warning when membership < 5 days
+	•	Dashboard stats for admin:
+	•	Total members
+	•	Active vs expired
+	•	Activity log (admin edits history)
+	•	Light animation when days are added
+	•	Logout timer for admin
+	•	Backup-ready database structure
+	•	Ready for future mobile app
+
+⸻
+
+Technical Requirements
+	•	Fully functional backend + database
+	•	No fake data / no reset on refresh
+	•	Clean, scalable architecture
+	•	Easy to maintain for real gym use
+	•	Suitable for Iraq internet conditions

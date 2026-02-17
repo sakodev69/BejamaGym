@@ -1,0 +1,105 @@
+PROMPT
+
+Create a modern, high-performance gym membership website with a dark luxury aesthetic.
+
+Design & UI
+	•	Main colors: Black, deep purple, neon purple accents
+	•	Style: futuristic, premium gym vibe, glassmorphism + soft glow
+	•	Smooth animations, hover effects, micro-interactions
+	•	Mobile-first & fully responsive
+	•	Clean typography, bold numbers for days remaining
+	•	Subtle gym visuals (abstract weights, lines, motion)
+
+⸻
+
+Authentication System
+
+Single Login Page
+	•	Fields: Username / Password
+	•	Info section explaining:
+	•	Membership benefits
+	•	Renewal options
+	•	Support contact
+	•	Error feedback (wrong password, expired membership)
+	•	Remember me option
+
+User Login
+	•	Members log in to their personal dashboard
+
+Admin Login
+	•	Same login page
+	•	Credentials:
+	•	Username: admin
+	•	Password: 1234
+	•	Redirects to Admin Panel
+
+⸻
+
+Member Dashboard
+
+Show:
+	•	Member name & ID
+	•	Membership type (Monthly / 3-Month / Annual)
+	•	Days remaining (big & highlighted)
+	•	Status: Active / Expired / Expiring soon
+	•	Last payment date
+	•	Gym rules & announcements
+	•	QR code or member ID for gym entry (optional)
+
+Renew Subscription
+	•	Renew button
+	•	Payment via FIB Bank (Iraq)
+	•	Show:
+	•	Price options
+	•	Duration options
+	•	Confirmation + updated days instantly
+
+⸻
+
+Admin Panel
+
+Member Management
+	•	Search bar (name / ID / phone)
+	•	Filter by:
+	•	Active
+	•	Expired
+	•	Expiring soon
+	•	Member list with quick actions
+
+Admin Actions
+	•	Add new members
+	•	Edit member info
+	•	Add / remove days
+	•	Change membership plan
+	•	Manual renewals
+	•	Freeze membership (pause days)
+	•	Delete members (with confirmation)
+
+Extra Admin Access
+	•	Inside every member page, add a small admin icon
+	•	Clicking it asks for admin password (1234)
+	•	If correct:
+	•	Inline edit days
+	•	Renew subscription
+	•	Change status
+	•	Save instantly
+
+⸻
+
+Extra Smart Features
+	•	Auto-warning when membership is under 5 days
+	•	Expired membership lock (cannot access dashboard)
+	•	Admin activity log (who edited what)
+	•	Dark mode by default
+	•	Notification banner for gym news
+	•	Backup & simple database structure
+	•	Basic security (hashed passwords, admin-only routes)
+
+⸻
+
+Tech Requirements
+	•	Fully working (not UI only)
+	•	Clean, readable code
+	•	Simple database (members, subscriptions, payments)
+	•	Easy to scale later
+	•	Ready for real gym usage in Iraq

@@ -1,0 +1,116 @@
+modern gym platform for BEJAMA GYM focused on automation, motivation, and member experience, not just subscriptions.
+
+⸻
+
+Design Direction
+	•	Bright, clean, energetic gym vibe
+	•	White base + soft gradients
+	•	Purple + electric blue accents
+	•	Minimal shadows, big cards, smooth motion
+	•	Design should feel fresh and motivating, not heavy
+
+⸻
+
+Smart Member Experience (NEW)
+	•	Daily motivation screen
+	•	Quote, tip, or challenge when user logs in
+	•	Progress tracker
+	•	Weight
+	•	Body fat %
+	•	Personal notes
+	•	Streak system
+	•	Consecutive gym days
+	•	Visual streak bar
+	•	Achievements & badges
+	•	“7 Days Consistent”
+	•	“1 Month Active”
+	•	“Comeback King”
+	•	Personal goals
+	•	Fat loss / muscle gain / cardio
+	•	Workout history
+	•	Simple: push / pull / legs / cardio
+
+⸻
+
+Smart Attendance (NEW)
+	•	Auto check-in suggestion when opening app near gym hours
+	•	Heatmap calendar (days attended highlighted)
+	•	“Best day of the week” insight
+	•	Missed-days reminders
+
+⸻
+
+AI-Like Features (BUT SIMPLE)
+	•	“Gym Coach Tips” section
+	•	Sleep reminder
+	•	Hydration reminder
+	•	Recovery tips
+	•	Weekly performance summary
+	•	Overtraining warning (too many days in a row)
+
+⸻
+
+Social & Community (NEW)
+	•	Gym leaderboard (attendance only, no ego)
+	•	Optional nicknames
+	•	Weekly gym challenges
+	•	Community wall (admin posts only)
+
+⸻
+
+Admin – Advanced Tools (NEW)
+	•	Member behavior insights:
+	•	Who is about to quit (low attendance)
+	•	Retention score per member
+	•	Member tagging:
+	•	Beginner / Regular / Hardcore
+	•	Bulk actions:
+	•	Add challenge to all members
+	•	Staff notes (private)
+
+⸻
+
+Trainer Features (NEW)
+	•	Trainer dashboard
+	•	Assign workouts to members
+	•	Comment on member progress
+	•	Trainer schedule & availability
+
+⸻
+
+Health & Safety (NEW)
+	•	Injury notes (private)
+	•	Health warnings shown to trainers
+	•	Rest-day enforcement suggestion
+
+⸻
+
+Gamification (NEW)
+	•	XP system (attendance based)
+	•	Levels (visual only)
+	•	Monthly reset option
+	•	Rewards placeholder (free drink, merch, etc.)
+
+⸻
+
+Navigation (NEW STYLE)
+	•	Card-based navigation (not classic sidebar)
+	•	Quick actions floating button
+	•	Search everything bar (members, classes, workouts)
+
+⸻
+
+Extra Quality Features
+	•	Offline view mode (read-only)
+	•	Dark/light mode toggle
+	•	Accessibility mode (big text)
+	•	Multi-language ready
+	•	Export personal data
+
+⸻
+
+Overall Feeling
+	•	Feels like a fitness companion
+	•	Not just a “subscription checker”
+	•	Motivates people to show up
+	•	Helps gym owners keep members longer

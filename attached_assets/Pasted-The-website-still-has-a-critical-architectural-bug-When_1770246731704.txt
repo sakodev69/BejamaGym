@@ -1,0 +1,112 @@
+The website still has a critical architectural bug:
+
+When a membership is renewed or days are added, the change only exists on that device/tab.
+If I refresh, open a new tab, or use another phone, the data resets.
+
+This is NOT acceptable.
+
+ABSOLUTE REQUIREMENTS (NON-NEGOTIABLE)
+	1.	NO client-side state as source of truth
+	•	Do NOT use:
+	•	localStorage
+	•	sessionStorage
+	•	in-memory state
+	•	browser cache
+	•	These may be used ONLY for temporary UI state, NEVER for membership data.
+	2.	REAL BACKEND + CENTRAL DATABASE
+	•	Use a real database (examples):
+	•	PostgreSQL / MySQL / MongoDB / Supabase / Firebase
+	•	All of the following MUST be stored server-side:
+	•	Members
+	•	Passwords (hashed)
+	•	Membership days
+	•	Subscription type
+	•	Payments
+	•	Status
+	3.	Server as the single source of truth
+	•	When:
+	•	Admin adds days
+	•	Admin renews a subscription
+	•	A user buys a subscription
+→ The change MUST:
+	•	Be written to the database
+	•	Be returned by the API
+	•	Be visible instantly on ALL devices
+	4.	On every page load
+	•	Fetch fresh data from backend API
+	•	Never trust cached values
+	•	Never preload fake defaults (like “12 days”)
+
+⸻
+
+EXPLICIT BUG TO FIX
+
+Example:
+	•	John Doe has 12 days
+	•	Admin adds 30 days → now 42 days
+	•	Refresh page → MUST still be 42
+	•	Open another phone → MUST still be 42
+	•	Logout & login → MUST still be 42
+
+If this does not happen, the implementation is WRONG.
+
+⸻
+
+IMPLEMENTATION RULES
+	•	All write actions:
+	•	POST / PUT requests to backend
+	•	All reads:
+	•	GET requests from backend
+	•	After write:
+	•	Re-fetch data from server
+	•	No mock data
+	•	No frontend-only logic
+
+⸻
+
+Add New Member (FIX COMPLETELY)
+	•	Add New Member button MUST:
+	•	Create record in database
+	•	Return created member
+	•	Be visible on all devices instantly
+	•	Must NOT disappear on refresh
+
+⸻
+
+Branding & UX (KEEP & IMPROVE)
+	•	Gym name: BEJAMA GYM
+	•	Professional, eye-friendly design
+	•	Light backgrounds with purple accents
+	•	Clear navigation:
+	•	Sidebar or top menu
+	•	Dashboard
+	•	Members
+	•	Payments
+	•	Settings
+	•	No gaming / cyberpunk look
+	•	Easy on the eyes, gym-owner friendly
+
+⸻
+
+Admin & Member Logic
+	•	Admin login:
+	•	user: admin
+	•	pass: 1234
+	•	Member dashboard pulls live data every time
+	•	Admin edits update database immediately
+	•	Admin activity log (optional but recommended)
+
+⸻
+
+FINAL WARNING TO THE BUILDER
+
+This is NOT a prototype.
+This is a real gym system.
+
+If data does not persist across:
+	•	refresh
+	•	logout
+	•	new tab
+	•	new device
+
+→ the task has FAILED.

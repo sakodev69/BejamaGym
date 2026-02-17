@@ -1,0 +1,137 @@
+🎨 DESIGN & ANIMATIONS (VERY IMPORTANT)
+	•	Clean modern gym design
+	•	Light background + purple accents
+	•	Soft black text
+	•	No heavy dark UI
+	•	Smooth transitions everywhere (fade, slide, scale)
+	•	Subtle motion, no flashy effects
+
+Login Page = Animated Landing
+	•	Full-screen landing login page
+	•	Looping animations (smooth & calm):
+	•	Moving abstract shapes
+	•	Floating lines
+	•	Gradient waves
+	•	Gym name BEJAMA GYM animated in
+	•	Login card slides in
+	•	Animations must loop seamlessly and not distract
+	•	Looks premium, modern, and unique
+
+⸻
+
+🔐 LOGIN
+	•	Simple login form
+	•	Clear explanation text:
+	•	What the system does
+	•	Membership rules
+	•	Error messages animated softly
+	•	Loading animation on login
+
+⸻
+
+👤 MEMBER DASHBOARD (SIMPLE & USEFUL)
+
+Show only what matters:
+	•	Name
+	•	Membership type
+	•	Days remaining (big & bold)
+	•	Status color (active / expiring / expired)
+	•	Last check-in
+	•	Renew button
+	•	Announcements
+	•	Motivation quote (daily, auto-rotating)
+
+⸻
+
+🕒 CHECK-IN SYSTEM (DETAILED – MUST WORK)
+
+How it works
+	•	Member clicks Check In button
+	•	System:
+	•	Saves date & time in database
+	•	Allows only one check-in per day
+	•	Shows success animation
+	•	Admin can also check-in members manually
+
+Rules
+	•	Cannot check-in if membership expired
+	•	Cannot check-in twice same day
+	•	Check-in visible across all devices
+
+⸻
+
+🔥 STREAK SYSTEM (DETAILED – MUST WORK)
+
+How streak is calculated
+	•	Streak = consecutive days with at least 1 check-in
+	•	If a day is missed → streak resets to 0
+	•	Rest days can be configured by admin (optional)
+
+Display
+	•	Current streak number (🔥 5 days)
+	•	Small streak bar visual
+	•	Animation when streak increases
+
+⸻
+
+📢 ANNOUNCEMENTS
+	•	Admin posts announcements
+	•	Shown on all member dashboards
+	•	Can be pinned or auto-expire
+
+⸻
+
+🧑‍💼 ADMIN FEATURES (SIMPLE)
+	•	Member list
+	•	Search
+	•	Add new member
+	•	Add/remove days
+	•	Renew subscription
+	•	Manual check-in
+	•	View streaks & last visit
+	•	Quick edit from member page
+
+⸻
+
+📊 SIMPLE STATS (ADMIN)
+	•	Members checked in today
+	•	Longest streak this week
+	•	Members inactive for 7 days
+	•	Active vs expired members
+
+⸻
+
+✨ EXTRA SMALL BUT POWERFUL FEATURES
+	•	Auto warning when membership < 5 days
+	•	Auto reminder banner for inactive members
+	•	Logout button always visible
+	•	Loading skeletons instead of blank screens
+	•	Soft success / error animations
+	•	Dark/light mode toggle
+
+⸻
+
+🧭 NAVIGATION
+	•	Very clear navigation
+	•	No hidden menus
+	•	Icons + text
+	•	Everything reachable fast
+
+⸻
+
+⚙️ PERFORMANCE
+	•	Lightweight
+	•	Fast loading
+	•	Smooth on low-end phones
+	•	Animations optimized
+
+⸻
+
+🎯 GOAL
+
+This website should feel like:
+	•	Easy
+	•	Calm
+	•	Motivating
+	•	Professional
+	•	Something gym members enjoy opening

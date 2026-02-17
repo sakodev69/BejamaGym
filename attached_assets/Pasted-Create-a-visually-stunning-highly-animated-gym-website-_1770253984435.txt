@@ -1,0 +1,128 @@
+Create a visually stunning, highly animated gym website for BEJAMA GYM where the interface feels alive, modern, and premium.
+
+This project is design-first.
+Animations, motion, and uniqueness are the priority.
+
+⸻
+
+🌌 LANDING / LOGIN PAGE (SHOWSTOPPER)
+	•	Full-screen 3D animated background
+	•	Floating geometric shapes
+	•	Slow rotating forms
+	•	Depth (parallax on mouse move)
+	•	Animated gradient loop (colors smoothly shift forever)
+	•	Subtle noise / grain overlay for premium feel
+	•	Background must loop seamlessly
+
+Motion
+	•	Camera-like slow movement in background
+	•	Parallax response to cursor / tilt
+	•	Glow highlights that move across the screen
+
+Login Card
+	•	Glassmorphism
+	•	Smooth float animation
+	•	Appears with cinematic entrance
+	•	Soft light reflection moving across it
+	•	Inputs animate on focus (border glow, slight scale)
+
+⸻
+
+🎨 COLOR & STYLE
+	•	White / light base UI
+	•	Purple + violet gradients
+	•	Accent colors slowly shift (animated gradient)
+	•	No static colors — everything breathes
+	•	Rounded edges everywhere
+	•	Soft shadows + glowing edges
+
+⸻
+
+🧱 GLOBAL DESIGN RULE
+
+👉 No dead corners
+	•	Every corner has:
+	•	A line
+	•	A glow
+	•	A gradient
+	•	Or a micro-animation
+	•	Nothing static for too long
+
+⸻
+
+🧭 NAVIGATION (ANIMATED)
+	•	Navigation items:
+	•	Slide
+	•	Morph
+	•	Glow on hover
+	•	Active page indicator is animated
+	•	Page transitions:
+	•	Smooth fade + slide
+	•	No hard cuts
+
+⸻
+
+🔘 BUTTONS (HEAVILY DESIGNED)
+	•	Animated gradient borders
+	•	Hover:
+	•	Light wave passes through
+	•	Button slightly lifts
+	•	Click:
+	•	Ripple effect
+	•	Soft pulse
+	•	Loading:
+	•	Morphing shape animation
+
+⸻
+
+📊 DASHBOARD VISUALS
+	•	Cards float slightly
+	•	Animated borders
+	•	Numbers count up
+	•	Progress bars flow instead of fill
+	•	Status colors softly pulse
+
+⸻
+
+🔥 INTERACTIONS
+	•	Success actions trigger:
+	•	Glow burst
+	•	Micro celebration animation
+	•	Errors shake gently, never harsh
+	•	Tooltips fade in smoothly
+	•	Hover reveals hidden depth layers
+
+⸻
+
+🌀 BACKGROUND ANIMATIONS (EVERY PAGE)
+	•	Slow moving gradients
+	•	Floating particles
+	•	Depth layers moving at different speeds
+	•	Never distracting, always smooth
+
+⸻
+
+🧠 ANIMATION QUALITY RULES
+	•	60fps
+	•	Smooth easing
+	•	No sharp movement
+	•	No visual overload
+	•	Feels luxury, not flashy
+
+⸻
+
+🛠️ TECH SUGGESTIONS (OPTIONAL)
+	•	CSS + GSAP / Framer Motion style animations
+	•	Three.js-style 3D background
+	•	SVG animations
+	•	Lottie micro-animations
+
+⸻
+
+🎯 FINAL FEEL
+
+The site should feel like:
+	•	A high-end fitness brand
+	•	A digital gym experience
+	•	Something people enjoy looking at
+	•	Modern, alive, futuristic—but clean
