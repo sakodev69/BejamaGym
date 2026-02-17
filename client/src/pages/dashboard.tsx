@@ -258,7 +258,7 @@ export default function MemberDashboard() {
               data-testid="text-greeting"
               className="text-3xl md:text-4xl font-bold text-slate-800"
             >
-              Hello, {member.fullName.split(' ')[0]}
+              سڵاو، {member.fullName.split(' ')[0]}
             </h1>
             <p 
               data-testid="text-current-date"
@@ -272,7 +272,7 @@ export default function MemberDashboard() {
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border font-semibold text-sm ${getStatusBg()}`}
           >
             <span className={`h-2 w-2 rounded-full ${isExpired ? 'bg-red-500 status-expired' : isWarning ? 'bg-amber-500 status-warning' : 'bg-emerald-500 status-active'}`}></span>
-            {isExpired ? "Expired" : isWarning ? "Expiring Soon" : "Active"}
+            {isExpired ? "بەسەرچووە" : isWarning ? "بەرەو بەسەرچوون" : "چالاکە"}
           </div>
         </div>
       </motion.header>
@@ -284,7 +284,7 @@ export default function MemberDashboard() {
           className="rounded-3xl border-none shadow-lg bg-white overflow-hidden floating-card animated-border"
         >
           <CardContent className="p-8 text-center">
-            <p className="text-slate-500 uppercase tracking-wide text-sm font-medium mb-2">Days Remaining</p>
+            <p className="text-slate-500 uppercase tracking-wide text-sm font-medium mb-2">ڕۆژە ماوەکان</p>
             <motion.div
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -301,7 +301,7 @@ export default function MemberDashboard() {
               data-testid="text-membership-type"
               className="text-slate-600 mt-2 font-medium"
             >
-              {member.membershipType || 'Standard'} Membership
+              ئەندامێتی {member.membershipType || 'Standard'}
             </p>
             <div className="mt-6 max-w-xs mx-auto">
               <div className="relative">
@@ -316,7 +316,7 @@ export default function MemberDashboard() {
                 </div>
               </div>
               <p className="text-xs text-slate-400 mt-2">
-                {Math.round(Math.min(100, Math.max(0, ((member.daysRemaining || 0) / 30) * 100)))}% of 30-day cycle
+                {Math.round(Math.min(100, Math.max(0, ((member.daysRemaining || 0) / 30) * 100)))}% ی خولی ٣٠ ڕۆژە
               </p>
             </div>
           </CardContent>
@@ -382,28 +382,28 @@ export default function MemberDashboard() {
                       transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
                       className="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full"
                     />
-                    Checking In...
+                    ناونووس دەکرێت...
                   </span>
                 ) : showSuccess ? (
-                  "Checked In! ✓"
+                  "تۆمارکرا! ✓"
                 ) : isExpired ? (
-                  "Membership Expired"
+                  "ئەندامێتی بەسەرچووە"
                 ) : (
-                  "CHECK IN"
+                  "ناونووسکردن"
                 )}
               </Button>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-slate-600">
               <p data-testid="text-last-checkin" className="text-sm">
-                <span className="text-slate-400">Last check-in:</span> {formatLastCheckIn()}
+                <span className="text-slate-400">دواین ناونووسکردن:</span> {formatLastCheckIn()}
               </p>
               {(stats?.currentStreak || 0) > 0 && (
                 <p 
                   data-testid="text-streak-display"
                   className="text-sm font-semibold text-orange-500"
                 >
-                  🔥 {stats?.currentStreak} day streak
+                  🔥 {stats?.currentStreak} ڕۆژ بەردەوامی
                 </p>
               )}
             </div>
@@ -425,7 +425,7 @@ export default function MemberDashboard() {
             >
               {isLoadingStats ? '-' : streakCount}
             </span>
-            <span className="text-xs text-slate-500 block mt-1">Current Streak</span>
+            <span className="text-xs text-slate-500 block mt-1">بەردەوامی</span>
           </CardContent>
         </Card>
 
@@ -441,7 +441,7 @@ export default function MemberDashboard() {
             >
               {isLoadingStats ? '-' : totalCheckInsCount}
             </span>
-            <span className="text-xs text-slate-500 block mt-1">Total Check-ins</span>
+            <span className="text-xs text-slate-500 block mt-1">کۆی سەردانەکان</span>
           </CardContent>
         </Card>
 
@@ -457,7 +457,7 @@ export default function MemberDashboard() {
             >
               {isLoadingStats ? '-' : levelCount}
             </span>
-            <span className="text-xs text-slate-500 block mt-1">XP Level</span>
+            <span className="text-xs text-slate-500 block mt-1">ئاستی XP</span>
           </CardContent>
         </Card>
       </motion.div>
@@ -488,13 +488,13 @@ export default function MemberDashboard() {
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2 text-slate-800">
               <Megaphone className="h-5 w-5 text-[#8B5CF6]" />
-              Gym Announcements
+              ئاگادارییەکانی هۆڵ
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {announcements.length === 0 ? (
               <p data-testid="text-no-announcements" className="text-slate-500 text-center py-4">
-                No announcements
+                هیچ ئاگادارییەک نییە
               </p>
             ) : (
               announcements
@@ -516,7 +516,7 @@ export default function MemberDashboard() {
                           data-testid={`badge-pinned-${announcement.id}`}
                           className="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium"
                         >
-                          Pinned
+                          پێوەکراو
                         </span>
                       )}
                     </div>
@@ -533,11 +533,11 @@ export default function MemberDashboard() {
 
       {/* 7. Membership Details (Collapsible) */}
       <motion.div variants={cardVariants}>
-        <Collapsible open={detailsOpen} onOpenChange={setDetailsOpen}>
-          <Card 
-            data-testid="card-membership-details"
-            className="rounded-2xl border-none shadow-md bg-white"
-          >
+        <Card 
+          data-testid="card-membership-details"
+          className="rounded-2xl border-none shadow-md bg-white"
+        >
+          <Collapsible open={detailsOpen} onOpenChange={setDetailsOpen}>
             <CollapsibleTrigger asChild>
               <CardHeader 
                 data-testid="button-toggle-details"
@@ -546,7 +546,7 @@ export default function MemberDashboard() {
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg flex items-center gap-2 text-slate-800">
                     <Calendar className="h-5 w-5 text-[#8B5CF6]" />
-                    Membership Details
+                    زانیاری ئەندامێتی
                   </CardTitle>
                   <motion.div
                     animate={{ rotate: detailsOpen ? 180 : 0 }}
@@ -560,21 +560,21 @@ export default function MemberDashboard() {
             <CollapsibleContent>
               <CardContent className="pt-0 space-y-3">
                 <div className="flex justify-between items-center py-2 border-b border-slate-100">
-                  <span className="text-sm text-slate-500">Join Date</span>
+                  <span className="text-sm text-slate-500">بەرواری بەشداریکردن</span>
                   <span data-testid="text-join-date" className="font-medium text-slate-700">{member.joinDate || 'N/A'}</span>
                 </div>
                 <div className="flex justify-between items-center py-2 border-b border-slate-100">
-                  <span className="text-sm text-slate-500">Last Payment</span>
+                  <span className="text-sm text-slate-500">دواین پارەدان</span>
                   <span data-testid="text-last-payment" className="font-medium text-slate-700">{member.lastPaymentDate || 'N/A'}</span>
                 </div>
                 <div className="flex justify-between items-center py-2">
-                  <span className="text-sm text-slate-500">Phone</span>
+                  <span className="text-sm text-slate-500">ژمارەی تەلەفۆن</span>
                   <span data-testid="text-phone" className="font-medium text-slate-700">{member.phone || 'N/A'}</span>
                 </div>
               </CardContent>
             </CollapsibleContent>
-          </Card>
-        </Collapsible>
+          </Collapsible>
+        </Card>
       </motion.div>
 
       {/* 8. Renew Button */}
@@ -590,14 +590,14 @@ export default function MemberDashboard() {
               }`}
             >
               <CreditCard className="h-5 w-5 mr-2" />
-              {showRenewProminent ? 'Renew Now - Low Days!' : 'Renew Membership'}
+              {showRenewProminent ? 'نوێکردنەوە - ڕۆژەکانت کەم ماون!' : 'نوێکردنەوەی ئەندامێتی'}
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-md rounded-2xl">
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold">Select Renewal Plan</DialogTitle>
+              <DialogTitle className="text-xl font-bold">پلانی نوێکردنەوە هەڵبژێرە</DialogTitle>
               <DialogDescription>
-                Choose a package to extend your membership.
+                بۆ درێژکردنەوەی ئەندامێتیەکەت پلانێک هەڵبژێرە.
               </DialogDescription>
             </DialogHeader>
 

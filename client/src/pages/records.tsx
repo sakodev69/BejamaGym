@@ -207,10 +207,10 @@ export default function RecordsPage() {
             <Trophy className="h-7 w-7 text-white" />
           </div>
           <h1 data-testid="text-page-title" className="text-3xl md:text-4xl font-bold text-slate-800">
-            Personal Records
+            تۆمارە تایبەتەکان
           </h1>
         </div>
-        <p className="text-slate-500">Track your best lifts and celebrate your progress</p>
+        <p className="text-slate-500">باشترین بەرزکردنەوەکانت و بەرەوپێشچوونەکانت تۆمار بکە</p>
       </motion.header>
 
       <motion.div variants={cardVariants} className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -226,7 +226,7 @@ export default function RecordsPage() {
                 {exercise === "Deadlift" && <Target className="h-5 w-5 text-red-500" />}
                 {exercise === "Bench Press" && <Medal className="h-5 w-5 text-blue-500" />}
                 <span className="text-sm font-semibold text-slate-600 uppercase tracking-wide">
-                  {exercise}
+                  {exercise === "Squat" ? "سکوات" : exercise === "Deadlift" ? "دیدلیفت" : "بێنچ پرێس"}
                 </span>
               </div>
               {record ? (
@@ -242,7 +242,7 @@ export default function RecordsPage() {
                     >
                       {record.weight}
                     </span>
-                    <span className="text-xl text-slate-400 ml-1">kg</span>
+                    <span className="text-xl text-slate-400 ml-1">کگم</span>
                   </motion.div>
                   <p 
                     data-testid={`text-pr-date-${exercise.toLowerCase().replace(' ', '-')}`}
@@ -252,7 +252,7 @@ export default function RecordsPage() {
                   </p>
                   {record.reps && record.reps > 1 && (
                     <p className="text-xs text-slate-500 mt-1">
-                      {record.reps} reps
+                      {record.reps} دووبارە
                     </p>
                   )}
                 </>
@@ -262,9 +262,9 @@ export default function RecordsPage() {
                     data-testid={`text-no-pr-${exercise.toLowerCase().replace(' ', '-')}`}
                     className="text-slate-400 text-lg"
                   >
-                    Not set
+                    دیاری نەکراوە
                   </p>
-                  <p className="text-xs text-slate-400 mt-1">Add your first {exercise} PR!</p>
+                  <p className="text-xs text-slate-400 mt-1">یەکەم تۆماری {exercise} زیاد بکە!</p>
                 </div>
               )}
             </CardContent>
@@ -280,54 +280,16 @@ export default function RecordsPage() {
           <CardHeader>
             <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
               <Plus className="h-5 w-5 text-[#8B5CF6]" />
-              Add Personal Record
+              زیادکردنی تۆماری نوێ
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="relative">
-              <AnimatePresence>
-                {showSuccess && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="absolute inset-0 flex items-center justify-center z-10 bg-white/80 rounded-2xl"
-                  >
-                    {confettiParticles.map((particle) => (
-                      <motion.div
-                        key={particle.id}
-                        initial={{ x: 0, y: 0, opacity: 1 }}
-                        animate={{ 
-                          x: Math.cos(particle.angle) * 120,
-                          y: Math.sin(particle.angle) * 120,
-                          opacity: 0
-                        }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                        className="absolute w-3 h-3 rounded-full"
-                        style={{ backgroundColor: particle.color }}
-                      />
-                    ))}
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ type: "spring", damping: 10 }}
-                      className={`rounded-full p-6 ${isNewPR ? 'bg-gradient-to-r from-yellow-400 to-orange-500' : 'bg-emerald-500'}`}
-                    >
-                      {isNewPR ? (
-                        <Trophy className="h-12 w-12 text-white" />
-                      ) : (
-                        <Sparkles className="h-12 w-12 text-white" />
-                      )}
-                    </motion.div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">
-                      Exercise *
+                      وەرزش *
                     </label>
                     <Select 
                       value={exerciseName} 
@@ -337,13 +299,15 @@ export default function RecordsPage() {
                         data-testid="select-exercise"
                         className="rounded-xl"
                       >
-                        <SelectValue placeholder="Select exercise" />
+                        <SelectValue placeholder="وەرزش هەڵبژێرە" />
                       </SelectTrigger>
                       <SelectContent>
-                        {COMMON_EXERCISES.map(ex => (
-                          <SelectItem key={ex} value={ex}>{ex}</SelectItem>
-                        ))}
-                        <SelectItem value="custom">Custom Exercise</SelectItem>
+                        <SelectItem value="Bench Press">بێنچ پرێس</SelectItem>
+                        <SelectItem value="Squat">سکوات</SelectItem>
+                        <SelectItem value="Deadlift">دیدلیفت</SelectItem>
+                        <SelectItem value="Overhead Press">ئۆڤەرهێد پرێس</SelectItem>
+                        <SelectItem value="Barbell Row">باربێڵ ڕۆو</SelectItem>
+                        <SelectItem value="custom">وەرزشی تر</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -351,11 +315,11 @@ export default function RecordsPage() {
                   {exerciseName === "custom" && (
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-1">
-                        Custom Exercise Name *
+                        ناوی وەرزش *
                       </label>
                       <Input
                         data-testid="input-custom-exercise"
-                        placeholder="Enter exercise name"
+                        placeholder="ناوی وەرزشەکە بنووسە"
                         value={customExercise}
                         onChange={(e) => setCustomExercise(e.target.value)}
                         className="rounded-xl"
@@ -366,7 +330,7 @@ export default function RecordsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">
-                      Weight (kg) *
+                      کێش (کگم) *
                     </label>
                     <Input
                       data-testid="input-weight"
@@ -383,7 +347,7 @@ export default function RecordsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">
-                      Reps
+                      دووبارە
                     </label>
                     <Input
                       data-testid="input-reps"
@@ -398,7 +362,7 @@ export default function RecordsPage() {
 
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">
-                      Date
+                      بەروار
                     </label>
                     <Input
                       data-testid="input-date"
@@ -412,11 +376,11 @@ export default function RecordsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">
-                    Notes (optional)
+                    تێبینییەکان (ئارەزوومەندانە)
                   </label>
                   <Input
                     data-testid="input-notes"
-                    placeholder="How did it feel? Any details to remember?"
+                    placeholder="هەستت چۆن بوو؟"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     className="rounded-xl"
@@ -440,12 +404,12 @@ export default function RecordsPage() {
                         transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
                         className="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full"
                       />
-                      Saving...
+                      پاشەکەوت دەکرێت...
                     </span>
                   ) : (
                     <>
                       <Trophy className="h-5 w-5 mr-2" />
-                      Save Personal Record
+                      پاشەکەوتکردنی تۆمار
                     </>
                   )}
                 </Button>

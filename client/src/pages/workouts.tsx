@@ -182,7 +182,7 @@ export default function WorkoutsPage() {
             <Dumbbell className="h-7 w-7 text-white" />
           </div>
           <h1 data-testid="text-page-title" className="text-3xl md:text-4xl font-bold text-slate-800">
-            My Workouts
+            ڕاهێنانەکانم
           </h1>
         </div>
       </motion.header>
@@ -195,7 +195,7 @@ export default function WorkoutsPage() {
           <CardHeader>
             <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
               <Plus className="h-5 w-5 text-[#8B5CF6]" />
-              Log Workout
+              تۆمارکردنی ڕاهێنان
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -203,11 +203,11 @@ export default function WorkoutsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">
-                    Workout Name *
+                    ناوی ڕاهێنان *
                   </label>
                   <Input
                     data-testid="input-workout-name"
-                    placeholder="e.g., Push Day, Leg Day"
+                    placeholder="بۆ نموونە: سنگ، قاچ"
                     value={workoutName}
                     onChange={(e) => setWorkoutName(e.target.value)}
                     className="rounded-xl"
@@ -216,7 +216,7 @@ export default function WorkoutsPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">
-                    Date
+                    بەروار
                   </label>
                   <Input
                     data-testid="input-workout-date"
@@ -231,12 +231,12 @@ export default function WorkoutsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">
-                    Duration (minutes)
+                    ماوە (خولەک)
                   </label>
                   <Input
                     data-testid="input-workout-duration"
                     type="number"
-                    placeholder="Optional"
+                    placeholder="ئارەزوومەندانە"
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
                     className="rounded-xl"
@@ -247,11 +247,11 @@ export default function WorkoutsPage() {
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">
-                  Notes
+                  تێبینییەکان
                 </label>
                 <Textarea
                   data-testid="input-workout-notes"
-                  placeholder="How did the workout go? Any PRs?"
+                  placeholder="ڕاهێنانەکە چۆن بوو؟"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="rounded-xl min-h-[80px]"
@@ -259,11 +259,11 @@ export default function WorkoutsPage() {
               </div>
 
               <div className="border-t border-slate-100 pt-4">
-                <h3 className="text-sm font-semibold text-slate-700 mb-3">Add Exercises</h3>
+                <h3 className="text-sm font-semibold text-slate-700 mb-3">زیادکردنی وەرزشەکان</h3>
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-2 mb-3">
                   <Input
                     data-testid="input-exercise-name"
-                    placeholder="Exercise name"
+                    placeholder="ناوی وەرزش"
                     value={currentExercise.exerciseName}
                     onChange={(e) => setCurrentExercise({ ...currentExercise, exerciseName: e.target.value })}
                     className="md:col-span-2 rounded-xl"
@@ -271,7 +271,7 @@ export default function WorkoutsPage() {
                   <Input
                     data-testid="input-exercise-sets"
                     type="number"
-                    placeholder="Sets"
+                    placeholder="سێت"
                     value={currentExercise.sets || ""}
                     onChange={(e) => setCurrentExercise({ ...currentExercise, sets: e.target.value ? parseInt(e.target.value) : undefined })}
                     className="rounded-xl"
@@ -280,7 +280,7 @@ export default function WorkoutsPage() {
                   <Input
                     data-testid="input-exercise-reps"
                     type="number"
-                    placeholder="Reps"
+                    placeholder="دووبارە"
                     value={currentExercise.reps || ""}
                     onChange={(e) => setCurrentExercise({ ...currentExercise, reps: e.target.value ? parseInt(e.target.value) : undefined })}
                     className="rounded-xl"
@@ -289,7 +289,7 @@ export default function WorkoutsPage() {
                   <Input
                     data-testid="input-exercise-weight"
                     type="number"
-                    placeholder="Weight (kg)"
+                    placeholder="کێش (کگم)"
                     value={currentExercise.weight || ""}
                     onChange={(e) => setCurrentExercise({ ...currentExercise, weight: e.target.value ? parseFloat(e.target.value) : undefined })}
                     className="rounded-xl"
@@ -305,7 +305,7 @@ export default function WorkoutsPage() {
                   disabled={!currentExercise.exerciseName.trim()}
                   className="rounded-xl border-[#8B5CF6] text-[#8B5CF6] hover:bg-[#8B5CF6]/10"
                 >
-                  <Plus className="h-4 w-4 mr-1" /> Add Exercise
+                  <Plus className="h-4 w-4 mr-1" /> زیادکردنی وەرزش
                 </Button>
 
                 {exercises.length > 0 && (
@@ -323,10 +323,10 @@ export default function WorkoutsPage() {
                           <div className="flex-1">
                             <span className="font-medium text-slate-700">{exercise.exerciseName}</span>
                             <span className="text-sm text-slate-500 ml-2">
-                              {exercise.sets && `${exercise.sets} sets`}
+                              {exercise.sets && `${exercise.sets} سێت`}
                               {exercise.sets && exercise.reps && " × "}
-                              {exercise.reps && `${exercise.reps} reps`}
-                              {exercise.weight && ` @ ${exercise.weight}kg`}
+                              {exercise.reps && `${exercise.reps} دووبارە`}
+                              {exercise.weight && ` @ ${exercise.weight}کگم`}
                             </span>
                           </div>
                           <Button
@@ -359,10 +359,10 @@ export default function WorkoutsPage() {
                       transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
                       className="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full"
                     />
-                    Saving...
+                    پاشەکەوت دەکرێت...
                   </span>
                 ) : (
-                  "Log Workout"
+                  "تۆمارکردنی ڕاهێنان"
                 )}
               </Button>
             </form>
@@ -378,7 +378,7 @@ export default function WorkoutsPage() {
           <CardHeader>
             <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
               <Calendar className="h-5 w-5 text-[#8B5CF6]" />
-              Workout History
+              مێژووی ڕاهێنانەکان
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -391,8 +391,8 @@ export default function WorkoutsPage() {
             ) : workouts.length === 0 ? (
               <div data-testid="empty-workouts" className="text-center py-12">
                 <Dumbbell className="h-12 w-12 text-slate-300 mx-auto mb-4" />
-                <p className="text-slate-500 text-lg">No workouts logged yet</p>
-                <p className="text-slate-400 text-sm">Start by logging your first workout above!</p>
+                <p className="text-slate-500 text-lg">هێشتا هیچ ڕاهێنانێک تۆمار نەکراوە</p>
+                <p className="text-slate-400 text-sm">بە تۆمارکردنی یەکەم ڕاهێنانی خۆت دەست پێ بکە!</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -422,7 +422,7 @@ export default function WorkoutsPage() {
                             {workout.duration && (
                               <span className="flex items-center gap-1">
                                 <Clock className="h-3.5 w-3.5" />
-                                {workout.duration} min
+                                {workout.duration} خولەک
                               </span>
                             )}
                           </div>

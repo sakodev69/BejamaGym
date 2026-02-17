@@ -71,7 +71,7 @@ const LogoAnimation = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6, duration: 0.5 }}
       >
-        Membership Portal — Track your progress, check-in, and stay motivated
+        پۆرتێڵی ئەندامان — چاودێری بەرەوپێشچوونەکانت بکە، ناوت تۆمار بکە و بەردەوام بە
       </motion.p>
     </motion.div>
   );
@@ -93,8 +93,8 @@ export default function AuthPage() {
       setHasError(true);
       toast({
         variant: "destructive",
-        title: "Login Failed",
-        description: error?.message || "Invalid credentials. Please try again.",
+        title: "چوونەژوورەوە سەرکەوتوو نەبوو",
+        description: error?.message || "زانیارییەکان هەڵەن. تکایە دووبارە هەوڵ بدەرەوە.",
       });
       setTimeout(() => setHasError(false), 600);
     }
@@ -140,18 +140,18 @@ export default function AuthPage() {
               <div className="login-card rounded-2xl overflow-hidden">
                 <div className="p-6 md:p-8">
                   <h2 className="text-xl font-display font-semibold text-white mb-6 text-center">
-                    Sign In to Your Account
+                    بچۆ ناو هەژمارەکەت
                   </h2>
                   
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="space-y-2">
-                      <Label htmlFor="username" className="text-white/70 text-sm">Username</Label>
+                      <Label htmlFor="username" className="text-white/70 text-sm">ناوی بەکارهێنەر</Label>
                       <div className="relative">
                         <User className="absolute left-3.5 top-3 h-4 w-4 text-white/40" />
                         <Input
                           id="username"
                           data-testid="input-username"
-                          placeholder="Enter your username"
+                          placeholder="ناوی بەکارهێنەرەکەت بنووسە"
                           value={username}
                           onChange={(e) => setUsername(e.target.value)}
                           className="pl-10 h-11 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-purple-500/50 focus:ring-purple-500/20 rounded-xl transition-all"
@@ -160,7 +160,7 @@ export default function AuthPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="password" className="text-white/70 text-sm">Password</Label>
+                      <Label htmlFor="password" className="text-white/70 text-sm">وشەی تێپەڕ</Label>
                       <div className="relative">
                         <Lock className="absolute left-3.5 top-3 h-4 w-4 text-white/40" />
                         <Input
@@ -184,17 +184,17 @@ export default function AuthPage() {
                       {isLoading ? (
                         <span className="flex items-center gap-2">
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          Signing in...
+                          دەچێتە ژوورەوە...
                         </span>
                       ) : (
-                        "Sign In"
+                        "چوونەژوورەوە"
                       )}
                     </Button>
                   </form>
 
                   <div className="mt-6 pt-5 border-t border-white/10">
                     <p className="text-[10px] text-center text-white/40 mb-3 uppercase tracking-wider font-medium">
-                      Quick Demo Access
+                      چوونەژوورەوەی خێرا (دیمۆ)
                     </p>
                     <div className="grid grid-cols-2 gap-2">
                       <Button
@@ -203,7 +203,7 @@ export default function AuthPage() {
                         className="w-full text-xs h-9 bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white hover:border-white/20 rounded-lg transition-all"
                         onClick={() => handleDemoLogin('member')}
                       >
-                        Member Demo
+                        ئەندام
                       </Button>
                       <Button
                         variant="outline"
@@ -211,7 +211,7 @@ export default function AuthPage() {
                         className="w-full text-xs h-9 bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white hover:border-white/20 rounded-lg transition-all"
                         onClick={() => handleDemoLogin('admin')}
                       >
-                        Admin Demo
+                        ئەدمین
                       </Button>
                     </div>
                   </div>
@@ -230,12 +230,12 @@ export default function AuthPage() {
           <div className="info-card rounded-xl p-4">
             <h3 className="font-display font-medium text-white text-sm mb-2 flex items-center gap-2">
               <Clock className="h-3.5 w-3.5 text-purple-400" />
-              Membership Info
+              زانیاری ئەندامێتی
             </h3>
             <ul className="text-[11px] text-white/50 space-y-1">
-              <li>• Facility hours: 5:00 AM – 11:00 PM daily</li>
-              <li>• Check-in at front desk upon each visit</li>
-              <li>• Renewals available online after login</li>
+              <li>• کاتەکانی هۆڵ: ٥:٠٠ بەیانی – ١١:٠٠ شەو ڕۆژانە</li>
+              <li>• ناونووسکردن لە پێشوازی پێویستە لە کاتی هەر سەردانێکدا</li>
+              <li>• نوێکردنەوە لە ڕێگەی ئۆنلاینەوە بەردەستە دوای چوونەژوورەوە</li>
             </ul>
           </div>
         </motion.div>
@@ -246,7 +246,7 @@ export default function AuthPage() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.5 }}
         >
-          <p className="text-[10px] text-white/40 mb-1.5">Need help? Contact support</p>
+          <p className="text-[10px] text-white/40 mb-1.5">پێویستت بە یارمەتییە؟ پەیوەندی بە پشتیوانی بکە</p>
           <div className="flex items-center justify-center gap-3 text-[10px] text-white/50">
             <a
               href="tel:+9647701234567"
@@ -267,7 +267,7 @@ export default function AuthPage() {
             </a>
           </div>
           <p className="text-[9px] text-white/25 mt-3">
-            © 2024 BEJAMA GYM. All rights reserved.
+            © ٢٠٢٤ BEJAMA GYM. هەموو مافەکان پارێزراوە.
           </p>
         </motion.div>
       </div>

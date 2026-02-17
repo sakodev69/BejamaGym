@@ -49,23 +49,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <>
             <NavButton href="/dashboard" isActive={location === '/dashboard'}>
               <LayoutDashboard className="h-4 w-4 mr-2" />
-              Dashboard
+              سەرەتا
             </NavButton>
             <NavButton href="/workouts" isActive={location === '/workouts'}>
               <ClipboardList className="h-4 w-4 mr-2" />
-              Workouts
+              ڕاهێنانەکان
             </NavButton>
             <NavButton href="/records" isActive={location === '/records'}>
               <Target className="h-4 w-4 mr-2" />
-              PRs
+              تۆمارەکان
             </NavButton>
             <NavButton href="/progress" isActive={location === '/progress'}>
               <Scale className="h-4 w-4 mr-2" />
-              Progress
+              بەرەوپێشچوون
             </NavButton>
             <NavButton href="/leaderboard" isActive={location === '/leaderboard'}>
               <Trophy className="h-4 w-4 mr-2" />
-              Leaderboard
+              ڕیزبەندی
             </NavButton>
           </>
         )}
@@ -107,7 +107,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               variant="outline" 
               size="icon" 
               onClick={toggleTheme} 
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              title={theme === 'dark' ? 'گۆڕین بۆ مۆدی ڕووناک' : 'گۆڕین بۆ مۆدی تاریک'}
               className="transition-all duration-300"
               data-testid="button-theme-toggle"
             >
@@ -123,10 +123,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </div>
               <div className="flex flex-col text-sm">
                 <span className="font-semibold leading-none">{user.fullName}</span>
-                <span className="text-xs text-muted-foreground capitalize">{user.role}</span>
+                <span className="text-xs text-muted-foreground capitalize">{user.role === 'admin' ? 'بەڕێوەبەر' : 'ئەندام'}</span>
               </div>
             </div>
-            <Button variant="outline" size="icon" onClick={logout} title="Sign Out">
+            <Button variant="outline" size="icon" onClick={logout} title="دەرچوون">
               <LogOut className="h-4 w-4" />
             </Button>
           </div>
@@ -146,7 +146,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </div>
                   <div>
                     <p className="font-semibold">{user.fullName}</p>
-                    <p className="text-sm text-muted-foreground capitalize">{user.role}</p>
+                    <p className="text-sm text-muted-foreground capitalize">{user.role === 'admin' ? 'بەڕێوەبەر' : 'ئەندام'}</p>
                   </div>
                 </div>
                 
@@ -166,11 +166,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     ) : (
                       <Moon className="h-4 w-4 mr-2" />
                     )}
-                    {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                    {theme === 'dark' ? 'مۆدی ڕووناک' : 'مۆدی تاریک'}
                   </Button>
                   <Button variant="destructive" className="w-full justify-start" onClick={logout}>
                     <LogOut className="h-4 w-4 mr-2" />
-                    Sign Out
+                    دەرچوون
                   </Button>
                 </div>
               </div>
@@ -195,7 +195,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       
       <footer className="border-t bg-background py-6 mt-auto">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} BEJAMA GYM. All rights reserved. • Professional Fitness Management
+          © {new Date().getFullYear()} BEJAMA GYM. هەموو مافەکان پارێزراوە. • بەڕێوەبردنی وەرزشی پرۆفیشناڵ
         </div>
       </footer>
     </div>

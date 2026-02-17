@@ -151,11 +151,11 @@ function getStatValue(entry: LeaderboardEntry, type: LeaderboardType): number {
 function getStatLabel(type: LeaderboardType): string {
   switch (type) {
     case "xp":
-      return "XP";
+      return "ئەزموون (XP)";
     case "streak":
-      return "Day Streak";
+      return "بەردەوامی";
     case "checkins":
-      return "Check-ins";
+      return "سەردانەکان";
   }
 }
 
@@ -186,9 +186,9 @@ export default function LeaderboardPage() {
   const userRank = sortedLeaderboard.findIndex(entry => entry.memberId === user?.id) + 1;
 
   const tabs: { id: LeaderboardType; label: string; icon: React.ReactNode }[] = [
-    { id: "xp", label: "Top XP", icon: <Zap className="h-4 w-4" /> },
-    { id: "streak", label: "Best Streak", icon: <Flame className="h-4 w-4" /> },
-    { id: "checkins", label: "Most Check-ins", icon: <Users className="h-4 w-4" /> },
+    { id: "xp", label: "بەرزترین XP", icon: <Zap className="h-4 w-4" /> },
+    { id: "streak", label: "باشترین بەردەوامی", icon: <Flame className="h-4 w-4" /> },
+    { id: "checkins", label: "زۆرترین سەردان", icon: <Users className="h-4 w-4" /> },
   ];
 
   return (
@@ -211,9 +211,9 @@ export default function LeaderboardPage() {
               data-testid="text-leaderboard-title"
               className="text-3xl md:text-4xl font-bold text-slate-800"
             >
-              Gym Leaderboard
+              ڕیزبەندی هۆڵ
             </h1>
-            <p className="text-slate-500">Compete with fellow gym members</p>
+            <p className="text-slate-500">کێبڕکێ لەگەڵ هاوڕێکانت بکە</p>
           </div>
         </div>
 
@@ -252,12 +252,12 @@ export default function LeaderboardPage() {
                   <Star className="h-5 w-5 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500">Your Current Rank</p>
+                  <p className="text-sm text-slate-500">ڕیزبەندی ئێستات</p>
                   <p 
                     data-testid="text-user-rank"
                     className="text-xl font-bold text-slate-800"
                   >
-                    #{userRank} of {sortedLeaderboard.length}
+                    #{userRank} لە {sortedLeaderboard.length}
                   </p>
                 </div>
               </div>
@@ -292,7 +292,7 @@ export default function LeaderboardPage() {
           className="rounded-2xl border-none shadow-md bg-red-50"
         >
           <CardContent className="p-6 text-center text-red-600">
-            <p>Failed to load leaderboard. Please try again later.</p>
+            <p>کێشەیەک ڕوویدا لە بارکردنی ڕیزبەندی. تکایە دووبارە هەوڵ بدەرەوە.</p>
           </CardContent>
         </Card>
       ) : sortedLeaderboard.length === 0 ? (
@@ -302,8 +302,8 @@ export default function LeaderboardPage() {
         >
           <CardContent className="p-12 text-center">
             <Trophy className="h-16 w-16 text-slate-300 mx-auto mb-4" />
-            <p className="text-xl font-semibold text-slate-600">No entries yet</p>
-            <p className="text-slate-400">Be the first to check in and earn XP!</p>
+            <p className="text-xl font-semibold text-slate-600">هیچ تۆمارێک نییە</p>
+            <p className="text-slate-400">ببەرە یەکەم کەس کە ناوی تۆمار بکات و XP بەدەست بهێنێت!</p>
           </CardContent>
         </Card>
       ) : (
@@ -376,7 +376,7 @@ export default function LeaderboardPage() {
                         </div>
                         
                         <div className="mt-2 flex items-center justify-center gap-2 text-xs text-slate-500">
-                          <span>Lvl {entry.level}</span>
+                          <span>ئاستی {entry.level}</span>
                           {entry.currentStreak > 0 && (
                             <span className="flex items-center gap-0.5">
                               <Flame className="h-3 w-3 text-orange-500" />
@@ -388,7 +388,7 @@ export default function LeaderboardPage() {
                         {isCurrentUser && (
                           <div className="mt-2">
                             <span className="text-xs bg-[#8B5CF6] text-white px-2 py-0.5 rounded-full">
-                              You
+                              تۆ
                             </span>
                           </div>
                         )}
@@ -434,19 +434,19 @@ export default function LeaderboardPage() {
                               {entry.fullName}
                               {isCurrentUser && (
                                 <span className="ml-2 text-xs bg-[#8B5CF6] text-white px-2 py-0.5 rounded-full">
-                                  You
+                                  تۆ
                                 </span>
                               )}
                             </p>
                             <div className="flex items-center gap-3 text-sm text-slate-500">
                               <span className="flex items-center gap-1">
                                 <Star className="h-3 w-3" />
-                                Lvl {entry.level}
+                                ئاستی {entry.level}
                               </span>
                               {entry.currentStreak > 0 && (
                                 <span className="flex items-center gap-1">
                                   <Flame className="h-3 w-3 text-orange-500" />
-                                  {entry.currentStreak} streak
+                                  {entry.currentStreak} بەردەوامی
                                 </span>
                               )}
                             </div>
