@@ -164,7 +164,7 @@ export default function WorkoutsPage() {
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500">Please log in to view your workouts.</p>
+        <p className="text-slate-500">تکایە بچۆ ژوورەوە بۆ بینینی ڕاهێنانەکانت.</p>
       </div>
     );
   }
@@ -472,15 +472,15 @@ export default function WorkoutsPage() {
                                     >
                                       <span className="font-medium text-slate-700">{exercise.exerciseName}</span>
                                       <span className="text-sm text-slate-500">
-                                        {exercise.sets && `${exercise.sets} sets`}
+                                        {exercise.sets && `${exercise.sets} سێت`}
                                         {exercise.sets && exercise.reps && " × "}
-                                        {exercise.reps && `${exercise.reps} reps`}
-                                        {exercise.weight && ` @ ${exercise.weight}kg`}
+                                        {exercise.reps && `${exercise.reps} دووبارە`}
+                                        {exercise.weight && ` @ ${exercise.weight}کگم`}
                                       </span>
                                     </div>
                                   ))
                                 ) : (
-                                  <p className="text-sm text-slate-400 text-center py-2">No exercises recorded</p>
+                                  <p className="text-sm text-slate-400 text-center py-2">هیچ وەرزشێک تۆمار نەکراوە</p>
                                 )
                               ) : (
                                 <div className="flex items-center justify-center py-4">

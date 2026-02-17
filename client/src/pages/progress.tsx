@@ -79,7 +79,7 @@ function WeightChart({ measurements }: { measurements: BodyMeasurement[] }) {
               style={{ height: '100%' }}
             />
             <span className="text-xs text-slate-500 font-medium">
-              {measurement.weight}kg
+              {measurement.weight}کگم
             </span>
             <span className="text-xs text-slate-400">
               {format(new Date(measurement.date), "M/d")}
@@ -124,16 +124,16 @@ export default function ProgressPage() {
       queryClient.invalidateQueries({ queryKey: ["bodyMeasurements", memberId] });
       resetForm();
       toast({
-        title: "Measurement Logged! 📊",
-        description: "Your body measurement has been saved.",
+        title: "تۆمارکردن سەرکەوتوو بوو! 📊",
+        description: "پێوانەی جەستەت پاشەکەوت کرا.",
         className: "bg-green-600 text-white border-none"
       });
     },
     onError: () => {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to log measurement. Please try again."
+        title: "هەڵە",
+        description: "تۆمارکردن سەرکەوتوو نەبوو. تکایە دووبارە هەوڵ بدەرەوە."
       });
     }
   });
@@ -213,7 +213,7 @@ export default function ProgressPage() {
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500">Please log in to track your progress.</p>
+        <p className="text-slate-500">تکایە بچۆ ژوورەوە بۆ بینینی بەرەوپێشچوونەکانت.</p>
       </div>
     );
   }

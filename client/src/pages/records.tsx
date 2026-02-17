@@ -427,7 +427,7 @@ export default function RecordsPage() {
           <CardHeader>
             <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
               <TrendingUp className="h-5 w-5 text-[#8B5CF6]" />
-              PR History
+              مێژووی تۆمارەکان
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -440,8 +440,8 @@ export default function RecordsPage() {
             ) : Object.keys(groupedRecords).length === 0 ? (
               <div data-testid="empty-records" className="text-center py-12">
                 <Trophy className="h-12 w-12 text-slate-300 mx-auto mb-4" />
-                <p className="text-slate-500 text-lg">No personal records yet</p>
-                <p className="text-slate-400 text-sm">Start by logging your first PR above!</p>
+                <p className="text-slate-500 text-lg">هێشتا هیچ تۆمارێکی تایبەت نییە</p>
+                <p className="text-slate-400 text-sm">بە تۆمارکردنی یەکەم تۆماری خۆت لە سەرەوە دەست پێ بکە!</p>
               </div>
             ) : (
               <div className="space-y-6">
@@ -460,11 +460,11 @@ export default function RecordsPage() {
                         <div className="flex items-center gap-2">
                           <span className="font-semibold text-slate-800">{exercise}</span>
                           <span className="text-xs bg-[#8B5CF6]/10 text-[#8B5CF6] px-2 py-0.5 rounded-full">
-                            Best: {maxWeight}kg
+                            باشترین: {maxWeight}کگم
                           </span>
                         </div>
                         <span className="text-xs text-slate-400">
-                          {exerciseRecords.length} record{exerciseRecords.length !== 1 ? 's' : ''}
+                          {exerciseRecords.length} تۆمار
                         </span>
                       </div>
                       
@@ -501,11 +501,11 @@ export default function RecordsPage() {
                                           data-testid={`text-record-weight-${record.id}`}
                                           className="font-bold text-slate-800 text-lg"
                                         >
-                                          {record.weight}kg
+                                          {record.weight}کگم
                                         </span>
                                         {record.reps && record.reps > 1 && (
                                           <span className="text-sm text-slate-500">
-                                            × {record.reps} reps
+                                            × {record.reps} دووبارە
                                           </span>
                                         )}
                                         {isMax && (
